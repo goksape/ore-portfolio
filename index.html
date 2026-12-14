@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A community-inspired ORE mining dashboard portfolio concept.">
+  <title>ORE — Mining Dashboard Concept</title>
+  <style>
+    :root{--bg:#090b0a;--panel:#111512;--line:#273129;--green:#b8f36b;--muted:#8e9b90;--white:#f2f5ef}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b0aeF;backdrop-filter:blur(12px);z-index:5}
+    nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:5px;font-size:22px}.brand span{color:var(--green)}
+    .navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--green)}
+    .pill{border:1px solid var(--line);border-radius:30px;padding:10px 16px;font-size:12px;color:var(--green)}
+    .hero{padding:86px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+    .eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:800}
+    h1{font-size:clamp(46px,7vw,82px);line-height:.98;letter-spacing:-4px;margin:20px 0}
+    h1 em{font-style:normal;color:var(--green)} .lead{color:var(--muted);line-height:1.8;max-width:490px;font-size:15px}
+    .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{padding:13px 19px;border-radius:7px;font-weight:800;font-size:12px;border:1px solid var(--line);cursor:pointer}
+    .primary{background:var(--green);color:#10150c;border-color:var(--green)}.secondary{color:var(--white);background:transparent}
+    .mine-card{border:1px solid var(--line);background:linear-gradient(145deg,#151c16,#0d100e);border-radius:14px;padding:22px;box-shadow:0 25px 80px #0008}
+    .cardtop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:18px}
+    .live{color:var(--green)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+    .tile{aspect-ratio:1;border:1px solid #354238;background:#182019;border-radius:6px;display:grid;place-items:center;color:#8c9a8d;font-size:13px;cursor:pointer;transition:.2s}
+    .tile:hover,.tile.active{background:var(--green);color:#10150c;border-color:var(--green);transform:translateY(-2px)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .stat{border-top:1px solid var(--line);padding-top:13px}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted);font-size:10px}
+    section{padding:54px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+    h2{font-size:32px;letter-spacing:-1px;margin:9px 0}.section-head p{color:var(--muted);font-size:13px;max-width:360px;line-height:1.6}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:23px;min-height:180px}
+    .feature .num{color:var(--green);font-size:12px;font-weight:900}.feature h3{margin:25px 0 9px;font-size:18px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .cta{border:1px solid var(--line);background:linear-gradient(110deg,#172018,#0e120f);border-radius:12px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:58px;gap:35px}.navlinks{display:none}.features{grid-template-columns:1fr}.section-head{display:block}.cta{display:block}.cta .btn{display:inline-block;margin-top:15px}h1{letter-spacing:-2px}.stats{gap:7px}.stat strong{font-size:17px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#">OR<span>E</span></a>
+  <div class="navlinks"><a href="#about">Overview</a><a href="#features">Ecosystem</a><a href="#mine">Mining demo</a></div>
+  <a class="pill" href="https://ore.com/" target="_blank" rel="noreferrer">VISIT ORE ↗</a>
+</nav></div></header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="about">
+      <div><div class="eyebrow">A SOLANA-NATIVE STORE OF VALUE</div>
+        <h1>THE FUTURE<br>IS <em>MINED.</em></h1>
+        <p class="lead">A clean, community-inspired concept dashboard exploring the ORE ecosystem — virtual mining, staking and digital ownership on Solana.</p>
+        <div class="actions"><a class="btn primary" href="#mine">Explore the mine ↘</a><a class="btn secondary" href="https://ore.com/learn/" target="_blank" rel="noreferrer">Read the docs ↗</a></div>
+      </div>
+      <div class="mine-card" id="mine">
+        <div class="cardtop"><span>MINING GRID / DEMO</span><span class="live">● INTERACTIVE</span></div>
+        <div class="grid" id="grid"></div>
+        <div class="stats"><div class="stat"><strong id="selected">00</strong><small>SELECTED TILES</small></div><div class="stat"><strong>5 × 5</strong><small>GRID SIZE</small></div><div class="stat"><strong>DEMO</strong><small>MODE</small></div></div>
+      </div>
+    </section>
+    <section id="features">
+      <div class="section-head"><div><div class="eyebrow">THE ECOSYSTEM</div><h2>Built around participation.</h2></div><p>Explore the main ideas behind the ORE experience through this front-end portfolio concept.</p></div>
+      <div class="features">
+        <article class="feature"><div class="num">01 / MINE</div><h3>Virtual Mining</h3><p>An interactive grid concept inspired by ORE's mining experience. Select tiles to explore the interface.</p></article>
+        <article class="feature"><div class="num">02 / STAKE</div><h3>Staking</h3><p>A visual introduction to staking and participating in the broader ORE ecosystem.</p></article>
+        <article class="feature"><div class="num">03 / EXPLORE</div><h3>On-chain Ecosystem</h3><p>Discover protocol information, learning resources and ecosystem tools through official links.</p></article>
+      </div>
+    </section>
+    <section><div class="cta"><div><div class="eyebrow">KEEP EXPLORING</div><h2>Enter the ORE ecosystem.</h2><p class="lead">This is an independent portfolio demo. Visit the official website for real features and current information.</p></div><a class="btn primary" href="https://ore.com/" target="_blank" rel="noreferrer">Open official website ↗</a></div></section>
+  </div>
+</main>
+<footer class="wrap"><span>ORE UI CONCEPT · PORTFOLIO PROJECT</span><span>Not affiliated with or endorsed by ORE.</span></footer>
+<script>
+  const grid = document.getElementById('grid');
+  const count = document.getElementById('selected');
+  let selected = 0;
+  for (let i = 1; i <= 25; i++) {
+    const tile = document.createElement('button');
+    tile.className = 'tile'; tile.type = 'button'; tile.textContent = '✦';
+    tile.setAttribute('aria-label', 'Select tile ' + i);
+    tile.addEventListener('click', () => {
+      tile.classList.toggle('active');
+      selected += tile.classList.contains('active') ? 1 : -1;
+      count.textContent = String(selected).padStart(2, '0');
+    });
+    grid.appendChild(tile);
+  }
+</script>
+</body>
+</html>
